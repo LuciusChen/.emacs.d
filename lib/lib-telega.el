@@ -1,6 +1,16 @@
 ;;; lib-telega.el  --- Custom configuration -*- lexical-binding: t -*-
 ;;; Commentary
 
+(defun +telega-auto-fill-window (auto-fill &optional window)
+  "Run AUTO-FILL for WINDOW, even when a split leaves it in the background."
+  (if (null window)
+      (funcall auto-fill)
+    ;; All views of a buffer share its fill column.  Pick one window,
+    ;; preferring the selected one when it shows that buffer.
+    (when (eq window (get-buffer-window (window-buffer window) 'visible))
+      (with-selected-window window
+        (funcall auto-fill window)))))
+
 (defun +telega-alert--strip-text-properties (args)
   "Strip text properties from the notification spec in ARGS.
 `alert-osx-notifier-notify' embeds the title and message in

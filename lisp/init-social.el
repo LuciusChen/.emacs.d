@@ -26,6 +26,8 @@
                 ;; then laguage could be detected automatically
                 ;; for code blocks without language explicitly specified.
                 language-detection)
+    (:advice telega-chat-buffer-auto-fill :around #'+telega-auto-fill-window)
+    (:advice telega-root-buffer-auto-fill :around #'+telega-auto-fill-window)
     (add-hook 'enable-theme-functions #'+telega-redraw-for-theme)
     ;; palettes 根据使用主题的配色去置换
     (setq telega-builtin-palettes-alist
@@ -194,5 +196,18 @@
             mastodon-active-user "Lucius_Chen"
             mastodon-tl--show-avatars t)
     (:advice mastodon-detect-and-translate :before #'mastodon-detect-and-toggle-if-folded)))
+
+(setup chirp
+  (:with-feature telega
+    (:when-loaded
+      (add-to-list 'telega-browse-url-alist
+                   '(chirp-url-target . chirp-open-url))))
+  (:when-loaded
+    (setopt chirp-auto-translate-except '("zh" "en"))
+    (add-hook 'chirp-view-mode-hook
+              (lambda ()
+                (setq-local browse-url-handlers
+                            (cons '("\\`https://github\\.com/" . eww-browse-url)
+                                  browse-url-handlers))))))
 (provide 'init-social)
 ;;; init-social.el ends here
