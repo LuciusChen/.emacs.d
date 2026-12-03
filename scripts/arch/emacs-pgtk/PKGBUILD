@@ -20,7 +20,7 @@ pkgdesc="GNU Emacs. Branch: $_branch. With PGTK support."
 arch=('x86_64')
 url="http://www.gnu.org/software/emacs/"
 license=('GPL3')
-depends=('gnutls' 'libxml2' 'jansson' 'harfbuzz' 'libgccjit' 'gtk3' 'tree-sitter' 'alsa-lib')
+depends=('gnutls' 'libxml2' 'jansson' 'harfbuzz' 'libgccjit' 'gtk3' 'webkit2gtk-4.1' 'tree-sitter' 'alsa-lib')
 optdepends=('libnotify: for desktop notification support')
 makedepends=('git' 'mold' 'sccache' 'xorgproto' 'libxi' 'texinfo')
 # source=("emacs::git+https://git.savannah.gnu.org/git/emacs.git")
@@ -93,7 +93,7 @@ build() {
     --with-png --with-rsvg --with-tiff --with-xft --with-xpm --with-gpm=no
     --with-imagemagick --with-tree-sitter --without-m17n-flt --without-gconf
     --without-gsettings --enable-link-time-optimization --with-native-compilation=aot
-    --with-pgtk --without-xaw3d --with-sound=alsa --without-compress-install
+    --with-pgtk --with-xwidgets --without-xaw3d --with-sound=alsa --without-compress-install
     --program-transform-name='s/\([ec]tags\)/\1.emacs/'
   )
 
