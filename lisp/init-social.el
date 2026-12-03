@@ -198,16 +198,42 @@
     (:advice mastodon-detect-and-translate :before #'mastodon-detect-and-toggle-if-folded)))
 
 (setup chirp
+  (defun +chirp-browse-github-with-webkit ()
+    "Open GitHub links with WebKit in the current Chirp buffer."
+    (setq-local browse-url-handlers
+                (cons '("\\`https://github\\.com/" . xwidget-webkit-browse-url)
+                      browse-url-handlers)))
+
+  (defun +chirp-share-to-telega ()
+    "Start telega if needed and append the current post's URL to a chat draft."
+    (interactive)
+    (let ((url (or (car (chirp-tweet-candidate-urls (chirp-actions--tweet-at-point)))
+                   (user-error "No post URL at point"))))
+      (telega t)
+      (cl-labels ((share ()
+                    (with-current-buffer (call-interactively #'telega-chat-with)
+                      (goto-char (point-max))
+                      (telega-chatbuf-input-insert
+                       (if (string-empty-p (telega-chatbuf-input-string))
+                           url
+                         (concat "\n" url)))))
+                  (ready ()
+                    (remove-hook 'telega-chats-fetched-hook #'ready)
+                    (run-at-time 0 nil #'share)))
+        (if (telega-chats-list)
+            (share)
+          (add-hook 'telega-chats-fetched-hook #'ready)))))
+
   (:with-feature telega
     (:when-loaded
       (add-to-list 'telega-browse-url-alist
                    '(chirp-url-target . chirp-open-url))))
   (:when-loaded
     (setopt chirp-auto-translate-except '("zh" "en"))
-    (add-hook 'chirp-view-mode-hook
-              (lambda ()
-                (setq-local browse-url-handlers
-                            (cons '("\\`https://github\\.com/" . eww-browse-url)
-                                  browse-url-handlers))))))
+    (add-hook 'chirp-view-mode-hook #'+chirp-browse-github-with-webkit)
+    (chirp-notifications-mode 1)
+    (transient-append-suffix 'chirp-dispatch "y"
+      '("T" "Share to telega" +chirp-share-to-telega
+        :inapt-if (lambda () (not (chirp-actions--tweet-entry-p)))))))
 (provide 'init-social)
 ;;; init-social.el ends here
