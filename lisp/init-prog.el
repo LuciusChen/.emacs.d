@@ -6,7 +6,6 @@
 (define-derived-mode my-html-mode web-mode "Web")
 (define-derived-mode jsp-mode web-mode "Web")
 (define-derived-mode wxss-mode css-mode "CSS")
-(define-derived-mode wxml-mode html-mode "HTML")
 
 (setopt treesit-enabled-modes
         '(dockerfile-ts-mode
@@ -34,9 +33,6 @@
               (:match-file "*.mjs")
               (:match-file "*.cjs"))
   (:with-mode typescript-ts-mode (:match-file "*.mts"))
-  (:with-mode clojure-ts-mode (:match-file "*.edn"))
-  (:with-mode jsonc-mode (:match-file "*.jsonc"))
-  (:with-mode prisma-ts-mode (:match-file "*.prisma"))
   (add-to-list 'interpreter-mode-alist '("node" . js-ts-mode)))
 
 (setup pele
@@ -169,8 +165,8 @@
             flymake-inline-diagnostics 'eol)))
 
 (setup js
-  (:also-load lib-prog)
   (:when-loaded
+    (:also-load lib-prog)
     (setopt js-indent-level 2)
     (+major-mode-lighter 'js-mode "JS")
     (+major-mode-lighter 'js-ts-mode "JS")

@@ -47,13 +47,6 @@
     (when (and (<= frame-alpha-lower-limit newalpha) (>= 100 newalpha))
       (modify-frame-parameters frame (list (cons 'alpha-background newalpha))))))
 
-(defun set-opacity (value &optional target-frame)
-  "Set opacity to VALUE on TARGET-FRAME, or on all graphical frames."
-  (dolist (frame (if target-frame (list target-frame) (frame-list)))
-    (when (and (<= frame-alpha-lower-limit value) (>= 100 value))
-      (when (display-graphic-p frame)
-        (modify-frame-parameters frame (list (cons 'alpha-background value)))))))
-
 (defun apply-theme (theme)
   "Apply THEME."
   (interactive)

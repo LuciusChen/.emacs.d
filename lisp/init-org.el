@@ -59,9 +59,6 @@
       (:hook org-indent-mode)
       (:hook visual-line-mode)
       (:hook (lambda () (setq truncate-lines nil))))
-    (:with-hook org-after-todo-state-change-hook
-      (:hook log-todo-next-creation-date)
-      (:hook org-copy-todo-to-today))
     (+org-emphasize-bindings)
     (org-set-emph-re 'org-emphasis-regexp-components org-emphasis-regexp-components)
     (org-element-update-syntax)))
@@ -443,7 +440,6 @@
             org-habit-completed-glyph ?●
             org-habit-show-done-always-green t)
     (:with-feature org-agenda
-      (:also-load org-habit)
       (let ((agenda-sorting-strategy (assoc 'agenda org-agenda-sorting-strategy)))
         (setcdr agenda-sorting-strategy (remove 'habit-down (cdr agenda-sorting-strategy)))))))
 
@@ -492,7 +488,7 @@
       (citar-indicator-create
        :symbol (nerd-icons-faicon
                 "nf-fa-circle_o"
-                :face 'nerd-icon-green)
+                :face 'nerd-icons-green)
        :function #'citar-is-cited
        :padding "  "
        :tag "is:cited"))

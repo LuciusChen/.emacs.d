@@ -91,30 +91,17 @@
   (unless noninteractive
     (progn
       ;; Disable mode-line-format during init
-      (defun minimal-emacs--reset-inhibited-vars-h ()
-        (setq-default inhibit-redisplay nil
-                      ;; Inhibiting `message' only prevents redraws and
-                      inhibit-message nil)
-        (redraw-frame))
-
       (defvar minimal-emacs--default-mode-line-format mode-line-format
         "Default value of `mode-line-format'.")
       (setq-default mode-line-format nil)
 
       (defun my--startup-load-user-init-file (fn &rest args)
         "Around advice for startup--load-user-init-file to reset mode-line-format."
-        (let (init)
-          (unwind-protect
-              (progn
-                (apply fn args)  ; Start up as normal
-                (setq init t))
-            (unless init
-              ;; If we don't undo inhibit-{message, redisplay} and there's an
-              ;; error, we'll see nothing but a blank Emacs frame.
-              (minimal-emacs--reset-inhibited-vars-h))
-            (unless (default-toplevel-value 'mode-line-format)
-              (setq-default mode-line-format
-                            minimal-emacs--default-mode-line-format)))))
+        (unwind-protect
+            (apply fn args)
+          (unless (default-toplevel-value 'mode-line-format)
+            (setq-default mode-line-format
+                          minimal-emacs--default-mode-line-format))))
 
       (advice-add 'startup--load-user-init-file :around
                   #'my--startup-load-user-init-file))

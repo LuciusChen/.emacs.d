@@ -31,43 +31,6 @@
           (put-text-property beg (1+ beg) 'display (string ?\s))
           (setq beg (1+ beg)))))))
 
-;; Save the corresponding buffers
-(defun log-todo-next-creation-date (&rest _)
-  "Log NEXT creation time in the property drawer under the key \"ACTIVATED\"."
-  (when (and (string= (org-get-todo-state) "NEXT")
-             (not (org-entry-get nil "ACTIVATED")))
-    (org-entry-put nil "ACTIVATED" (format-time-string "[%Y-%m-%d]"))))
-
-(defun find-today-journal-file ()
-  "Find today's journal file in DIRECTORY that matches DATE-STRING."
-  (let ((regex (format "%s__journal\\.org$" (regexp-quote (downcase (format-time-string "%A-%d-%B-%Y" (current-time)))))))
-    (seq-find (lambda (file)
-                (string-match-p regex (downcase file)))
-              (directory-files (expand-file-name "daily" denote-directory) t))))
-
-(defun org-copy-todo-to-today ()
-  "Refile DONE or CANCELLED TODO items to today's org-roam daily file."
-  (interactive)
-  (when (and (or (equal org-state "DONE")
-                 (equal org-state "CANCELLED"))
-             (not (org-find-property "STYLE")))
-    (require 'org-refile)
-    (let ((org-refile-keep t) ;; Set this to nil to delete the original!
-          (org-after-refile-insert-hook #'save-buffer)
-          today-file
-          tasks-pos)
-      (save-window-excursion
-        (org-capture t "a")
-        (setq today-file (find-today-journal-file))
-        ;; Find the position of the "Tasks" heading
-        (with-current-buffer (find-file-noselect today-file)
-          (goto-char (point-min))
-          (setq tasks-pos (search-forward-regexp "^\\*+ Tasks" nil t))
-          (setq pos (point))))
-
-      (org-refile nil nil (list "Tasks" today-file nil tasks-pos))
-      (org-sort-second-level-entries-by-time today-file))))
-
 (defun +org-refile-mark-refiled ()
   "Refile current entry but keep it in place, marking with :refiled: tag."
   (interactive)

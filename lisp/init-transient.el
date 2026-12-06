@@ -6,7 +6,6 @@
     (:also-load lib-transient)
     (keymap-global-set "C-c e j" 'journal-transient)
     (keymap-global-set "C-c e e" 'emacs-access-transient)
-    (keymap-global-set "C-c e p" 'prog-commands)
     (keymap-global-set "C-c e d" 'dape-transient)
     (:with-map transient-base-map
       (:bind "<escape>" transient-quit-one))

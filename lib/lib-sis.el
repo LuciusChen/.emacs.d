@@ -16,7 +16,7 @@
              (cond
               ((derived-mode-p 'org-mode)
                (not (org-in-src-block-p)))
-              ((derived-mode-p 'gfm-mode 'telega-chat-mode))
+              ((derived-mode-p 'gfm-mode 'telega-chat-mode 'chirp-compose-mode))
               ((string-match-p "\\*new toot\\*" (buffer-name))))
              (not (or (looking-back "[a-zA-Z]\\|\\cc"
                                     (max (point-min) (1- (point))))

@@ -38,6 +38,3 @@
 
 (provide 'init-reader)
 ;;; init-reader.el ends here
-
-(provide 'init-reader)
-;;; init-reader.el ends here

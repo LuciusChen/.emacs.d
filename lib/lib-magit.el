@@ -63,7 +63,7 @@ the built-in VC log view instead."
   (if (and (buffer-file-name)
            (eq 'Git (vc-backend (buffer-file-name))))
       (if prompt
-          (magit-log-buffer-file-popup)
+          (call-interactively #'magit-log)
         (magit-log-buffer-file t))
     (vc-print-log)))
 
@@ -71,12 +71,13 @@ the built-in VC log view instead."
 (defun magit-log-dangling ()
   (interactive)
   (magit-log-setup-buffer
-   (-filter
-    (lambda (x) (not (or (equal "" x) (s-match "error" x))))
-    (s-lines
+   (seq-remove
+    (lambda (x) (string-match-p "error" x))
+    (split-string
      (shell-command-to-string
-      "git fsck --no-reflogs | awk '/dangling commit/ {print $3}'")))
-   '("--no-walk" "--color" "--decorate" "--follow")'
+      "git fsck --no-reflogs | awk '/dangling commit/ {print $3}'")
+     "\n" t))
+   '("--no-walk" "--color" "--decorate" "--follow")
    nil))
 
 (defun magit-fullscreen (orig-fun &rest args)

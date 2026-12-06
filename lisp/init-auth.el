@@ -6,8 +6,8 @@
 ;; without needing an external pinentry.
 (setup auth-source-pass
   (:load-after auth-source)
-  (:also-load lib-auth)
   (:when-loaded
+    (:also-load lib-auth)
     ;; Forge 使用 gitlab 的 =machine= 也就是 pass 中条目的名称必须是 =example.com/api/v4=，
     ;; 由于 pass 中每个条目都是一个文件，不支持命名中含有 / 字符。
     (check-and-update-authinfo

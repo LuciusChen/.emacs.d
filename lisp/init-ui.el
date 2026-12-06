@@ -57,9 +57,6 @@
     (:hook reapply-themes)
     (:hook set-dividers-and-fringe-color)))
 
-(setup frame
-  (:with-hook after-init-hook (:hook reapply-themes)))
-
 (setup hl-line
   (setq hl-line-range-function
         (lambda () (cons (line-end-position)
