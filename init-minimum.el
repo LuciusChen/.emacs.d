@@ -19,8 +19,6 @@
 (defconst FONT-SIZE (if IS-MAC 14 12))
 (defconst DEFAULT-FONT (format "MonoLisa Lucius %d" FONT-SIZE))
 (defconst ORG-FONT (format "Aporetic Serif Mono %d" FONT-SIZE))
-(defconst *term-default-font* (format "Aporetic Serif Mono %d" FONT-SIZE))
-(defconst *prog-font* (format "Aporetic Serif Mono %d" FONT-SIZE))
 (defconst ZH-DEFAULT-FONT "LXGW WenKai")
 (defconst EMOJI-FONTS '("Apple Color Emoji"
                         "Noto Color Emoji"

@@ -22,7 +22,6 @@
 
 (setup (:with-mode vue-mode (:match-file "*.vue"))
   (:with-mode jsp-mode (:match-file "*.jsp"))
-  (:with-mode emacs-lisp-mode (:match-file "*.el"))
   (:with-mode wxss-mode (:match-file "*.wxss"))
   (:with-mode my-html-mode (:match-file "*.wxml")
               (:match-file "*.html"))

@@ -10,11 +10,8 @@
             '((file (styles partial-completion)))
             ;; Emacs 31+: let partial completion also match substrings.
             completion-pcm-leading-wildcard t)
-    (setq completion-ignore-case t)))
-
-(setup pinyinlib
-  (:load-after orderless)
-  (:when-loaded
+    (setq completion-ignore-case t)
+    (require 'pinyinlib)
     (add-to-list 'orderless-style-dispatchers
                  (lambda (component _index _total)
                    (when (string-prefix-p "`" component)

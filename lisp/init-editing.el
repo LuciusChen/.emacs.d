@@ -49,8 +49,7 @@
           set-mark-command-repeat-pop t))
 
 (setup meow
-  (:also-load lib-meow)
-  (:with-function meow-setup (:autoload-this))
+  (:require meow lib-meow)
   (meow-global-mode 1)
   (meow-setup)
   (setq wrap-keymap (let ((map (make-keymap)))
@@ -174,16 +173,10 @@
                      (group-n 2 (1+ (or (syntax word) (syntax symbol) "\\"))))
                  2)))))))
 
-(setup avy
-  (keymap-global-set "C-;" 'avy-goto-word-or-subword-1)
-  (:when-loaded (setopt avy-style 'de-bruijn)))
-
 (setup ace-pinyin
-  (:with-function ace-pinyin-jump-char-in-line (:autoload-this))
-  (keymap-global-set "C-:" 'ace-pinyin-jump-char-in-line)
-  (:when-loaded
-    (ace-pinyin-global-mode +1)))
-
+  (ace-pinyin-global-mode 1)
+  (keymap-global-set "C-;" 'avy-goto-word-or-subword-1)
+  (keymap-global-set "C-:" 'ace-pinyin-jump-char-in-line))
 
 (setup goggles
   (:hook-into prog-mode)
