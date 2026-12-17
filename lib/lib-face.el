@@ -69,7 +69,10 @@
 
         (set-fontset-font (frame-parameter frame 'font)
                           'tai-viet
-                          (font-spec :family "Noto Sans Tai Viet"))))))
+                          (font-spec :family "Noto Sans Tai Viet"))
+        (set-fontset-font (frame-parameter frame 'font)
+                          'linear-b
+                          (font-spec :family "Noto Sans Linear B"))))))
 
 (defun +setup-character-display ()
   "Set up special character composition and display."
