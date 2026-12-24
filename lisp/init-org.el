@@ -227,7 +227,7 @@
                 ("xelatex -no-pdf -interaction nonstopmode -shell-escape -output-directory %o %f")
                 :image-converter
                 ("dvisvgm %f -e -n -b min -c %S -o %O")))
-     org-preview-latex-default-process 'xelatex
+     org-latex-preview-process-default 'dvisvgm
      ;; ‘org-latex-listings’ is obsolete since 9.6; use ‘org-latex-src-block-backend’ instead.
      org-latex-src-block-backend 'minted
      org-latex-minted-options '(("breaklines" "")

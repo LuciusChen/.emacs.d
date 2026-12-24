@@ -65,6 +65,7 @@
         gptel
         (ytm-radio :host github :repo "LuciusChen/ytm-radio")
         (org-defuddle :host github :repo "LuciusChen/org-defuddle")
+        (kitty-graphics :host github :repo "cashmeredev/kitty-graphics.el")
         (ob-clutch :host github :repo "LuciusChen/ob-clutch")
         (pele :host github :repo "LuciusChen/pele.el")
         (mongodb :host github :repo "LuciusChen/mongodb.el")

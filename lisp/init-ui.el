@@ -159,5 +159,11 @@
   ;; Setting the variable alone does not update the frame's tab-bar-lines.
   (tab-bar-mode 1))
 
+(setup kitty-graphics
+  (:with-hook tty-setup-hook
+    (:hook (lambda ()
+             (unless (bound-and-true-p kitty-graphics-mode)
+               (kitty-graphics-mode 1))))))
+
 (provide 'init-ui)
 ;;; init-ui.el ends here
