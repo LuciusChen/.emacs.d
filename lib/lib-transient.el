@@ -2,6 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
+(require 'cl-lib)
+
 (defun journal-options (&optional args)
   "Perform various journal-related actions based on ARGS.
 
@@ -23,15 +25,21 @@ The files are located in the directory specified by `file-path-prefix`."
            (delete-archived-daily-log-files file-path-prefix)))))
 
 (defun delete-archived-daily-log-files (directory)
-  "Delete all archived daily log files in DIRECTORY that match the pattern `__journal.org` if they have no content."
+  "Delete journals in DIRECTORY with no body, skipping unsaved drafts."
   (let ((deleted-files
          (cl-loop for file in (directory-files directory t "__journal\\.org$")
-                  for tree = (with-temp-buffer
-                               (insert-file-contents file)
-                               (org-element-parse-buffer))
-                  for headlines = (org-element-map tree 'headline 'identity)
                   for buffer = (find-buffer-visiting file)
-                  when (zerop (length headlines))
+                  when (and (file-regular-p file)
+                            (not (and buffer (buffer-modified-p buffer)))
+                            (with-temp-buffer
+                              (insert-file-contents-literally file)
+                              ;; Archiving the last entry leaves Denote's header.
+                              (when (save-excursion (re-search-forward "^#\\+identifier:" nil t))
+                                (while (looking-at (rx "#+" (or "title" "date" "filetags"
+                                                               "identifier" "signature" "startup") ":"))
+                                  (forward-line 1)))
+                              (skip-chars-forward " \t\r\n")
+                              (eobp)))
                   do (delete-file file)
                   and do (when buffer (kill-buffer buffer))
                   and collect (file-name-nondirectory file))))
