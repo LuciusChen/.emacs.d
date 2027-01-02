@@ -238,7 +238,8 @@
              "C-c C-x" mapper-find-xml
              "C-c C-a" eglot-code-actions
              "C-c C-r" eglot-rename))
-    (setopt eglot-extend-to-xref t
+    (setopt eglot-sync-connect nil
+            eglot-extend-to-xref t
             eglot-code-action-indications '(eldoc-hint)
             eglot-events-buffer-config '(:size 0 :format full) ;; 取消 eglot log
             ;; ignore lsp formatting provider, format with apheleia.
@@ -248,12 +249,17 @@
     ;; inside the project root to avoid recursively watching ~/repos.
     (setopt eglot-watch-files-outside-project-root nil)
     (add-to-list 'eglot-server-programs '(my-html-mode . ("vscode-html-language-server" "--stdio")))
-    (add-to-list 'eglot-server-programs `((vue-mode vue-ts-mode typescript-ts-mode typescript-mode) . ("vue-language-server" "--stdio" :initializationOptions ,(vue-eglot-init-options))))
+    (add-to-list 'eglot-server-programs
+                 '((vue-mode vue-ts-mode typescript-ts-mode typescript-mode)
+                   . ("vue-language-server" "--stdio" :initializationOptions vue-eglot-init-options)))
     (add-to-list 'eglot-server-programs '(js-ts-mode . ("typescript-language-server" "--stdio")))
     (:advice eglot-completion-at-point :around cape-wrap-buster)
     ;; https://github.com/joaotavora/eglot/discussions/898
     (:with-hook eglot-managed-mode-hook
       (:hook (lambda ()
+               (if (eglot-managed-p)
+                   (setq-local corfu-auto-trigger ".")
+                 (kill-local-variable 'corfu-auto-trigger))
                ;; Show flymake diagnostics first.
                (setq eldoc-documentation-functions
                      (cons #'flymake-eldoc-function

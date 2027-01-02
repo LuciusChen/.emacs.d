@@ -2,24 +2,13 @@
 ;;; Commentary:
 ;;; Code:
 
-(defun vue-eglot-init-options ()
-  "VUE language server init options."
-  (let ((tsdk-path (expand-file-name "typescript/lib"
-                                     (string-trim-right (shell-command-to-string "npm root -g")))))
-    `(:typescript (:tsdk ,tsdk-path
-                         :languageFeatures (:completion
-                                            (:defaultTagNameCase "both"
-                                                                 :defaultAttrNameCase "kebabCase"
-                                                                 :getDocumentNameCasesRequest nil
-                                                                 :getDocumentSelectionRequest nil)
-                                            :diagnostics
-                                            (:getDocumentVersionRequest nil))
-                         :documentFeatures (:documentFormatting
-                                            (:defaultPrintWidth 100
-                                                                :getDocumentPrintWidthRequest nil)
-                                            :documentSymbol t
-                                            :documentColor t))
-                  :vue (:hybridMode :json-false))))
+(defun vue-eglot-init-options (_server)
+  "Prefer the project's TypeScript SDK, falling back to Volar's module lookup."
+  (let ((sdk "node_modules/typescript/lib"))
+    `(:typescript (:tsdk ,(if (file-readable-p (concat sdk "/typescript.js"))
+                             (file-local-name (expand-file-name sdk))
+                           "typescript/lib"))
+      :vue (:hybridMode :json-false))))
 
 (defun get-latest-lombok-jar ()
   "Return the path to the latest Lombok JAR file."
